@@ -2,6 +2,9 @@ import React from "react";
 
 export default function SectionDivider() {
   return (
-    <div className="my-16 h-px bg-gradient-to-r from-transparent via-zinc-800 to-transparent" />
+    <div
+      aria-hidden="true"
+      className="my-10 h-8 w-full bg-diagonal-hatch screen-line-top screen-line-bottom"
+    />
   );
 }

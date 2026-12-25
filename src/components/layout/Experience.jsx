@@ -4,7 +4,7 @@ import { Briefcase, ChevronDown, CheckCircle2, MapPin } from "lucide-react";
 import { PORTFOLIO_DATA } from "../../data/portfolio";
 
 const TechBadge = ({ name }) => (
-  <span className="px-2 py-0.5 text-xs font-mono text-zinc-400 bg-zinc-900/50 border border-zinc-800 rounded hover:border-zinc-700 transition-colors">
+  <span className="px-2 py-0.5 text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors">
     {name}
   </span>
 );
@@ -23,13 +23,13 @@ const ExperienceItem = ({ experience, isLast }) => {
         {/* Icon */}
         <div
           onClick={() => setIsOpen(!isOpen)}
-          className={`shrink-0 relative z-10 w-10 h-10 rounded-full border bg-black flex items-center justify-center cursor-pointer transition-all duration-200 ${
+          className={`shrink-0 relative z-10 w-9 h-9 border bg-black flex items-center justify-center cursor-pointer transition-all duration-200 ${
             isOpen
-              ? "border-zinc-600 text-zinc-200"
-              : "border-zinc-800 text-zinc-600 group-hover:border-zinc-700 group-hover:text-zinc-400"
+              ? "border-zinc-500 text-white"
+              : "border-zinc-800 text-zinc-500 group-hover:border-zinc-600 group-hover:text-zinc-300"
           }`}
         >
-          <Briefcase size={17} />
+          <Briefcase size={15} />
         </div>
 
         {/* Content */}
@@ -139,11 +139,11 @@ export default function Experience() {
 
   return (
     <section id="experience" className="py-12">
-      <h2 className="text-2xl font-bold text-white mb-12">
-        Work Experience{" "}
-        <span className="text-zinc-500 text-lg font-normal">
+      <h2 className="text-2xl font-semibold tracking-tight text-white mb-10">
+        Work Experience
+        <sup className="ml-1 text-zinc-500 text-xs font-mono font-normal">
           ({experiences.length})
-        </span>
+        </sup>
       </h2>
 
       <div className="space-y-0">

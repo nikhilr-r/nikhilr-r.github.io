@@ -26,6 +26,8 @@ export const PORTFOLIO_DATA = {
     "Node.js",
     "Express.js",
     "PostgreSQL",
+    "Supabase",
+    "Cloudflare",
     "Prisma",
     "React",
     "Electron",
@@ -51,6 +53,138 @@ export const PORTFOLIO_DATA = {
 
   // 5. PROJECTS (List-based layout)
   projects: [
+    {
+      title: "House of Draave — Luxury D2C Fragrance E-Commerce Platform",
+      clientProject: true,
+      category: "client",
+      badge: "Commercial Client Project",
+      role: "Full-Stack Developer & Frontend Performance Engineer",
+      period: "2026–Present",
+      description: "A production-ready, serverless D2C luxury fragrance e-commerce platform delivering a cinematic editorial shopping experience with sub-second edge delivery, dynamic catalog and launch-offer management, end-to-end Cashfree payment processing, and automated transactional communications — operating on a zero-fixed-cost cloud architecture.",
+      challenges: [
+        {
+          title: "Serverless Order & Payment Pipeline (7 Deno/TypeScript Edge Functions)",
+          solution: "Engineered 7 Supabase Edge Functions (get-products, create-order, verify-payment, cashfree-webhook, track-order, shipping-config, admin-shipping) on PostgreSQL with Row-Level Security to decouple checkout, order state transitions, and public tracking without maintaining a dedicated backend server."
+        },
+        {
+          title: "Tamper-Proof Pricing & 'First 15 Patrons' Launch Offer Engine",
+          solution: "Enforced strict server-side price and stock validation during order creation (create-order) against PostgreSQL product records and real-time 'First 15 Patrons — 15% OFF' offer tracking, completely preventing client-side price manipulation."
+        },
+        {
+          title: "Idempotent Dual-Layer Payment Verification (Cashfree Production)",
+          solution: "Integrated Cashfree Production Redirect Web Checkout with dual verification — immediate return-URL verification (verify-payment) backed by asynchronous, HMAC-SHA256 signature-verified webhooks (cashfree-webhook) to guarantee accurate order confirmation even on network drop-offs."
+        },
+        {
+          title: "60 FPS Cinematic Storefront, Bottle Personalization & Retention",
+          solution: "Built a Vanilla JS hash-routed SPA on Cloudflare Pages with GPU-composited bottle-opening & fragrance-spray micro-animations, custom bottle-engraving personalization, live order tracking (track-order), and domain-verified SPF/DKIM Resend emails (orders@houseofdraave.in)."
+        }
+      ],
+      highlights: [
+        "Built and deployed a serverless D2C luxury storefront on Cloudflare Pages, Supabase (PostgreSQL + 7 Deno Edge Functions), Cashfree Payments (Production), and Resend transactional email.",
+        "Engineered tamper-proof server-side order creation, dynamic 'First 15' promotional pricing, dual-layer payment verification (redirect + HMAC-SHA256 webhooks), live order tracking, and custom bottle-engraving personalization.",
+        "Delivered a responsive 360px–1920px, 60 FPS luxury UI featuring optimized hero video, interactive product animations, prefers-reduced-motion accessibility, and SEO (robots.txt + sitemap.xml)."
+      ],
+      isPrivate: true,
+      privateNote: "Proprietary Commercial System (Client NDA)",
+      link: "https://houseofdraave.in",
+      tags: [
+        "JavaScript SPA",
+        "Supabase",
+        "PostgreSQL",
+        "Deno Edge Functions",
+        "Cloudflare Pages",
+        "Cashfree Payments",
+        "Resend API",
+        "Row-Level Security",
+        "HMAC-SHA256"
+      ],
+      architecture: {
+        layers: [
+          {
+            id: "client",
+            tag: "01 Client",
+            title: "Storefront SPA & Admin",
+            nodes: ["Hash Router & Cart State", "API Client (api-client.js)", "Admin Console UI"]
+          },
+          {
+            id: "edge-cdn",
+            tag: "02 Edge / CDN",
+            title: "Cloudflare Pages",
+            nodes: ["Global Immutable Cache", "_headers Security Policy", "HTTPS + CORS Allowlist"]
+          },
+          {
+            id: "api",
+            tag: "03 Serverless API",
+            title: "7 Deno Edge Functions",
+            nodes: ["get-products / shipping-config", "create-order / track-order", "verify-payment / cashfree-webhook"]
+          },
+          {
+            id: "db",
+            tag: "04 Database",
+            title: "PostgreSQL + RLS",
+            nodes: ["products & app_config", "orders & order_items", "payments & audit_logs"]
+          },
+          {
+            id: "external",
+            tag: "05 Gateways",
+            title: "Payment & Email",
+            nodes: ["Cashfree PG (Hosted)", "HMAC-SHA256 Webhooks", "Resend API (SPF/DKIM)"]
+          }
+        ],
+        flows: [
+          { from: "SPA", to: "create-order", label: "Server-authoritative paise totals" },
+          { from: "create-order", to: "Cashfree PG", label: "createCashfreePGOrder()" },
+          { from: "Cashfree PG", to: "cashfree-webhook", label: "Async HMAC-SHA256 + 300s window" },
+          { from: "1st PAID Flip", to: "Resend API", label: "sendOrderConfirmationEmail()" }
+        ],
+        lifecycle: [
+          {
+            title: "Server-Authoritative Price Sync & Order Initialization",
+            detail: "api-client.js hydrates live minor-unit (paise) prices and launch offer quota via get-products (no-store). On checkout, create-order ignores client totals, re-fetches active products & app_config, clamps quantities (1–10), recomputes subtotal/discount/shipping server-side, and writes PENDING_PAYMENT rows."
+          },
+          {
+            title: "Payment Session Creation (createCashfreePGOrder)",
+            detail: "create-order invokes Cashfree PG /orders with server-side credentials, mapping internal orders.id to gateway order_id and returning paymentSessionId + cfOrderId to launch the hosted checkout."
+          },
+          {
+            title: "Dual-Path Settlement & Replay Protection",
+            detail: "cashfree-webhook fails closed if CASHFREE_WEBHOOK_SECRET is missing, validates x-webhook-signature via Web Crypto HMAC-SHA256 with a 300s replay window + timingSafeEqual, checks UNIQUE webhookEventId, and verifies amount parity (±0.05). Browser return triggers verify-payment as a fallback."
+          },
+          {
+            title: "Atomic State Flip & Exactly-Once Email Dispatch",
+            detail: "Both paths race safely via .update({ paymentStatus: 'PAID' }).eq('id', order.id).neq('paymentStatus', 'PAID').select('id'). Only the caller returning a flipped row triggers sendOrderConfirmationEmail() via Resend."
+          }
+        ],
+        security: [
+          {
+            title: "PostgreSQL Row-Level Security (RLS)",
+            detail: "Enabled across all 6 tables; public SELECT restricted to active products and shipping_* config. All orders, order_items, and payments writes require service_role inside Edge Functions."
+          },
+          {
+            title: "CORS Allowlist & Security Headers",
+            detail: "Origin allowlist with Vary: Origin in _shared/cors.ts; _headers enforces X-Frame-Options: DENY, nosniff, and HSTS preload."
+          },
+          {
+            title: "Admin & Tracking Isolation",
+            detail: "admin-shipping uses constant-time safeEqual Bearer check; track-order strips PostgREST filter-injection chars and requires orderNumber + exact email or 10-digit phone."
+          }
+        ],
+        performance: [
+          {
+            title: "B-Tree & Unique Indexing",
+            detail: "Indexes on products(slug, isActive), order_items(orderId), and unique constraints on orders(orderNumber) & payments(webhookEventId)."
+          },
+          {
+            title: "Tiered Edge Caching",
+            detail: "Static /assets/* served with max-age=31536000, immutable on Cloudflare Pages; index.html uses no-cache; get-products uses no-store."
+          },
+          {
+            title: "Parallelized Reads",
+            detail: "Edge functions batch independent products and app_config queries concurrently via Promise.all to minimize invocation latency."
+          }
+        ]
+      }
+    },
     {
       title: "Industrial ERP, Accounting Engine & WhatsApp Dispatch Pipeline",
       clientProject: true,
@@ -97,7 +231,93 @@ export const PORTFOLIO_DATA = {
         "Docker",
         "ACID Transactions",
         "RBAC"
-      ]
+      ],
+      architecture: {
+        layers: [
+          {
+            id: "client",
+            tag: "01 Client",
+            title: "React 18 + Vite SPA",
+            nodes: ["Billing / Purchase / Stock UI", "Socket.IO Live Client", "Client PDF Export (jsPDF)"]
+          },
+          {
+            id: "edge",
+            tag: "02 Reverse Proxy",
+            title: "Nginx Gateway",
+            nodes: ["TLS Termination", "Static Bundle Serving", "REST & WSS Proxy"]
+          },
+          {
+            id: "api",
+            tag: "03 API & RT",
+            title: "Express + Socket.IO",
+            nodes: ["Helmet + Rate Limiters", "JWT + 4-Role RBAC Guards", "Sales / Stock / Payment Svc"]
+          },
+          {
+            id: "db",
+            tag: "04 Persistence",
+            title: "Prisma + SQLite (WAL)",
+            nodes: ["$transaction (15s timeout)", "StockCell & BrandRate", "AuditLog & Ledger Tables"]
+          },
+          {
+            id: "async",
+            tag: "05 Post-Commit",
+            title: "Events & Backups",
+            nodes: ["Socket.IO SALE_CREATED", "WhatsApp Dispatch", "sqlite3 .backup + rclone"]
+          }
+        ],
+        flows: [
+          { from: "BillingScreen", to: "Nginx → Express", label: "POST /api/sales (Bearer JWT)" },
+          { from: "SalesService", to: "Prisma $transaction", label: "Exclusivity + Floor-Price + Stock" },
+          { from: "StockService", to: "AuditService", label: "Same-TX StockTransaction + AuditLog" },
+          { from: "Post-Commit", to: "Socket.IO", label: "Broadcast outside DB write lock" }
+        ],
+        lifecycle: [
+          {
+            title: "Client Dimension Preview & Security Pipeline",
+            detail: "BillingScreen previews totals across product families (PLYWOOD, LAMINATE, ADHESIVE, BTC_PROFILE, DOOR) and dispatches POST /api/sales through Nginx, Helmet, generalLimiter (300 req/min), JWT authenticate, readOnlyGuard, and requireRole(['software', 'manager'])."
+          },
+          {
+            title: "Pre-Write Domain Guards Inside ACID Transaction",
+            detail: "SalesService.createSale opens prisma.$transaction (maxWait: 5000ms, timeout: 15000ms), verifying Dealer existence, city-scoped BrandExclusivity, BrandRate floor-price guardrails (rate >= max(minSellingRate, buyingRate)), and StockCell availability."
+          },
+          {
+            title: "Canonical Server Recalculation & Sequential Numbering",
+            detail: "Recomputes every line item's canonical measure and amount via calculateCanonicalItemAmountAndMeasure (productMath.ts) server-side to prevent price tampering, then generates sequential billNumber and INV-YYYY-XXXXX invoiceNumber."
+          },
+          {
+            title: "Atomic Stock Deduction, Audit & Post-Commit Broadcast",
+            detail: "StockService.adjustStock decrements StockCell.quantity and appends immutable StockTransaction + AuditLog inside tx (full rollback on any failure). Only post-commit .then() emits SALE_CREATED & STOCK_UPDATED via Socket.IO to avoid P2028 write-lock deadlocks."
+          }
+        ],
+        security: [
+          {
+            title: "Stateless JWT + 4-Role RBAC",
+            detail: "Strict module isolation across software, boss, manager, and collection roles; readOnlyGuard blocks all mutating HTTP verbs for the boss role."
+          },
+          {
+            title: "Transport & Brute-Force Hardening",
+            detail: "bcryptjs password hashing, helmet headers, loginLimiter (20 req/15m/IP), generalLimiter (300 req/m/IP), and 10MB JSON payload cap."
+          },
+          {
+            title: "Referential & Handover Locks",
+            detail: "onDelete: Restrict protects historical SaleItem/PurchaseItem rows; field collections use two-stage handover isolation (PENDING → VERIFIED/REJECTED)."
+          }
+        ],
+        performance: [
+          {
+            title: "SQLite WAL & Memory Tuning",
+            detail: "Configured with PRAGMA journal_mode=WAL, busy_timeout=5000, synchronous=NORMAL, and cache_size=-64000 (~64MB page cache)."
+          },
+          {
+            title: "Composite Domain Indexes",
+            detail: "Indexed on StockCell(categoryId, brandId), StockTransaction(referenceType, referenceId), Sale(dealerId, date), and CollectionSubmission."
+          },
+          {
+            title: "Chunked SPA & Gzip Compression",
+            detail: "Express compression() cuts JSON payloads ~80%; Vite code-splits vendor-react, vendor-pdf, and vendor-icons behind Nginx."
+          }
+        ]
+      }
     },
     {
       title: "Mobile Shop Management System — Billing, Inventory & IMEI Engine",
@@ -143,7 +363,93 @@ export const PORTFOLIO_DATA = {
         "Thermal Printer API",
         "POS Billing",
         "IMEI Tracking"
-      ]
+      ],
+      architecture: {
+        layers: [
+          {
+            id: "renderer",
+            tag: "01 Renderer",
+            title: "Electron + React 18",
+            nodes: ["Billing / Reports / Promoters", "useBarcodeScanner Hook", "TypeScript POS State"]
+          },
+          {
+            id: "bridge",
+            tag: "02 Isolation",
+            title: "Preload contextBridge",
+            nodes: ["contextIsolation: true", "window.shopAPI Whitelist", "ipcRenderer.invoke"]
+          },
+          {
+            id: "main",
+            tag: "03 Main Process",
+            title: "Node.js Local API",
+            nodes: ["withAuth & STAFF_PERMISSIONS", "billing / reports IPC Handlers", "AuditService & BackupService"]
+          },
+          {
+            id: "persistence",
+            tag: "04 Local Disk",
+            title: "Prisma + SQLite (WAL)",
+            nodes: ["prisma.$transaction ACID", "Product / IMEIUnit / Sale", "mmap_size=256MB WAL"]
+          },
+          {
+            id: "peripherals",
+            tag: "05 Hardware",
+            title: "Print & WhatsApp",
+            nodes: ["node-thermal-printer", "Off-Screen A4 PDF Engine", "WhatsApp Media + Template"]
+          }
+        ],
+        flows: [
+          { from: "Billing.tsx", to: "Preload Bridge", label: "window.shopAPI.billing.createSale" },
+          { from: "withAuth", to: "billing.handler", label: "UUID Session + RBAC Check" },
+          { from: "billing.handler", to: "prisma.$transaction", label: "IMEI SOLD + StockHistory + Sale" },
+          { from: "Post-Commit", to: "Print / WhatsApp", label: "Thermal Receipt + PDF Dispatch" }
+        ],
+        lifecycle: [
+          {
+            title: "Barcode/IMEI Scan & IPC Serialization",
+            detail: "Cashier scans barcodes/IMEIs via useBarcodeScanner, selects payment mode (CASH, UPI, CARD, CREDIT, SPLIT), and invokes window.shopAPI.billing.createSale across contextBridge."
+          },
+          {
+            title: "In-Memory Auth, RBAC & Serial Validation",
+            detail: "withAuth validates the Main-process UUID session token (8h sliding TTL) and STAFF_PERMISSIONS. Handler verifies active products, validates serials via validateIMEI(), and checks IMEIUnit.status === 'IN_STOCK'."
+          },
+          {
+            title: "Atomic ACID Checkout (prisma.$transaction)",
+            detail: "Creates Sale, SaleItem (capturing costPrice snapshot), marks each IMEIUnit as SOLD linked to saleItemId (or decrements stockQty + logs StockHistory), inserts Payment, and increments invoice_counter atomically."
+          },
+          {
+            title: "Non-Fatal Audit & Peripheral Dispatch",
+            detail: "AuditService.log writes an append-only SALE_CREATED record post-commit; PrintService routes to node-thermal-printer or A4 PDF, and WhatsAppService uploads a temp PDF with cached auth token and cleans up."
+          }
+        ],
+        security: [
+          {
+            title: "Electron Process Sandbox",
+            detail: "Enforces contextIsolation: true, nodeIntegration: false, webSecurity: true, and blocks external navigation via will-navigate & setWindowOpenHandler."
+          },
+          {
+            title: "In-Memory Sessions & Lockout",
+            detail: "crypto.randomUUID() tokens stored only in Main-process Map (never localStorage) with 15-min lockout after 5 failed logins."
+          },
+          {
+            title: "RBAC & Void-Safe Accounting",
+            detail: "STAFF blocked from voidSale, purchases, profitLoss, and backups; billing:voidSale marks Sale VOIDED and atomically restores IMEIUnit to IN_STOCK."
+          }
+        ],
+        performance: [
+          {
+            title: "SQLite WAL & 256MB mmap",
+            detail: "Tuned with journal_mode=WAL, synchronous=NORMAL, temp_store=MEMORY, mmap_size=268435456, and foreign_keys=ON."
+          },
+          {
+            title: "Bounded Queries & Projections",
+            detail: "Reports use selective Prisma projections, paginated skip/take queries, and Promise.all parallel reads to keep Main memory bounded."
+          },
+          {
+            title: "Zero-CLI Bootstrap & Hot Backups",
+            detail: "Embedded INITIAL_SCHEMA_SQL bootstraps fresh installs; BackupService runs PRAGMA wal_checkpoint(FULL) daily at 23:59, retaining 30 snapshots."
+          }
+        ]
+      }
     },
     {
       title: "Insight News Aggregator",

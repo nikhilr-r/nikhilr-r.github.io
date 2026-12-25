@@ -121,51 +121,63 @@ export default function Hero() {
           </div>
 
           {/* INFO GRID */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4 border-t border-zinc-800/50 pt-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-3.5 border-t border-dashed border-zinc-800/80 pt-8">
 
             {/* Left */}
-            <div className="space-y-4">
-              <div className="flex gap-3 text-sm text-zinc-400">
-                <Terminal size={14} className="text-zinc-600" />
-                <span>
+            <div className="space-y-3.5">
+              <div className="flex items-center gap-3 text-sm text-zinc-400 font-mono">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <Terminal size={13} className="text-zinc-400" />
+                </span>
+                <span className="font-sans">
                   CSE (AI) Student @ <span className="text-zinc-200">VIT Pune</span>
                 </span>
               </div>
 
-              <div className="flex gap-3 text-sm text-zinc-400">
-                <Cpu size={14} className="text-zinc-600" />
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <Cpu size={13} className="text-zinc-400" />
+                </span>
                 <span>Concept → Code → Impact</span>
               </div>
 
-              <div className="flex gap-3 text-sm text-zinc-400">
-                <MapPin size={14} className="text-zinc-600" />
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <MapPin size={13} className="text-zinc-400" />
+                </span>
                 <span>Pune, India</span>
               </div>
 
-              <div className="flex gap-3 text-sm text-zinc-400">
-  <Globe size={14} className="text-zinc-600" />
-  <a
-    href="https://nikhilr-r.github.io/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="hover:text-white underline underline-offset-4 transition-colors"
-  >
-    nikhilr-r.github.io
-  </a>
-</div>
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <Globe size={13} className="text-zinc-400" />
+                </span>
+                <a
+                  href="https://nikhilr-r.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline underline-offset-4 transition-colors font-mono text-xs sm:text-sm"
+                >
+                  nikhilr-r.github.io
+                </a>
+              </div>
             </div>
 
             {/* Right */}
-            <div className="space-y-4">
-              <div className="flex gap-3 text-sm text-zinc-400">
-                <Clock size={14} className="text-zinc-600" />
-                <span>
+            <div className="space-y-3.5">
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <Clock size={13} className="text-zinc-400" />
+                </span>
+                <span className="font-mono text-xs sm:text-sm">
                   {time} <span className="text-zinc-600">// Local Time</span>
                 </span>
               </div>
 
               <div className="flex items-center gap-3 text-sm text-zinc-400">
-                <Mail size={14} className="text-zinc-600 shrink-0" />
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <Mail size={13} className="text-zinc-400" />
+                </span>
                 <button
                   onClick={handleCopyEmail}
                   className="group/mail flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer text-left"
@@ -173,7 +185,7 @@ export default function Hero() {
                 >
                   <span className="underline underline-offset-4">rajputnikhil1906@gmail.com</span>
                   {copied ? (
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
+                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 border border-emerald-500/30 flex items-center gap-1">
                       <Check size={10} /> Copied!
                     </span>
                   ) : (
@@ -182,21 +194,25 @@ export default function Hero() {
                 </button>
               </div>
 
-              <div className="flex gap-3 text-sm text-zinc-400">
-                <User size={14} className="text-zinc-600" />
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <User size={13} className="text-zinc-400" />
+                </span>
                 <span>he / him</span>
               </div>
 
               {/* ✅ Resume (same tab modal) */}
-              <div className="flex items-start gap-3 text-sm text-zinc-400">
-  <FileText size={14} className="text-zinc-600 mt-0.5 shrink-0" />
-  <button
-    onClick={() => setResumeOpen(true)}
-    className="hover:text-white underline underline-offset-4 transition-colors"
-  >
-    Resume
-  </button>
-</div>
+              <div className="flex items-center gap-3 text-sm text-zinc-400">
+                <span className="w-6 h-6 border border-zinc-800 bg-zinc-950 flex items-center justify-center shrink-0">
+                  <FileText size={13} className="text-zinc-400" />
+                </span>
+                <button
+                  onClick={() => setResumeOpen(true)}
+                  className="hover:text-white underline underline-offset-4 transition-colors"
+                >
+                  Resume
+                </button>
+              </div>
             </div>
           </div>
         </div>

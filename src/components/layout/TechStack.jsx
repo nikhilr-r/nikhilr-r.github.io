@@ -22,48 +22,68 @@ import {
   SiElectron,
   SiSqlite,
   SiPython,
-  SiPytorch
+  SiPytorch,
+  SiSupabase,
+  SiCloudflare
 } from "react-icons/si";
 
 import { FaJava, FaDatabase } from "react-icons/fa";
 import { DiDotnet } from "react-icons/di";
+
+const STACK_CATEGORIES = [
+  {
+    index: "01",
+    label: "Languages",
+    items: ["TypeScript", "Python", "Java", "C++", "C", "PHP", "SQL"],
+  },
+  {
+    index: "02",
+    label: "Backend & Data",
+    items: ["Node.js", "Express.js", "PostgreSQL", "Prisma", "MongoDB", "SQLite"],
+  },
+  {
+    index: "03",
+    label: "Frontend & Desktop",
+    items: ["React", "Electron", "Android", "HTML", "CSS"],
+  },
+  {
+    index: "04",
+    label: "Cloud, Infra & AI",
+    items: ["Supabase", "Cloudflare", "Docker", "PyTorch"],
+  },
+];
 
 // Animation variants
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.08 }
+    transition: { staggerChildren: 0.05 }
   }
 };
 
 const item = {
-  hidden: { opacity: 0, y: 12, scale: 0.95 },
+  hidden: { opacity: 0, y: 8 },
   show: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { duration: 0.8, ease: "easeOut" }
+    transition: { duration: 0.35, ease: "easeOut" }
   }
 };
 
-// Icon Component
-const TechIcon = ({ Icon, name, color }) => (
+// Labeled Tech Badge Component (Chanh Dai style)
+const TechBadge = ({ Icon, name, color }) => (
   <motion.div
     variants={item}
-    whileHover={{
-      scale: 1.15,
-      boxShadow: "0 0 18px rgba(255,255,255,0.15)"
-    }}
     className="
-      w-12 h-12 rounded-md
-      flex items-center justify-center
-      bg-zinc-800
-      cursor-default
+      inline-flex items-center gap-2 px-2.5 py-1.5
+      bg-zinc-900/90 border border-zinc-800
+      hover:border-zinc-600 hover:bg-zinc-900
+      transition-colors cursor-default
     "
-    title={name}
   >
-    <Icon size={22} color={color} />
+    <Icon size={15} color={color} className="shrink-0" />
+    <span className="text-xs font-mono text-zinc-300">{name}</span>
   </motion.div>
 );
 
@@ -77,6 +97,8 @@ export default function TechStack() {
     "Node.js": { Icon: SiNodedotjs, color: "#339933" },
     "Express.js": { Icon: SiExpress, color: "#FFFFFF" },
     "PostgreSQL": { Icon: SiPostgresql, color: "#4169E1" },
+    "Supabase": { Icon: SiSupabase, color: "#3FCF8E" },
+    "Cloudflare": { Icon: SiCloudflare, color: "#F38020" },
     "Prisma": { Icon: SiPrisma, color: "#5A67D8" },
     "Docker": { Icon: SiDocker, color: "#2496ED" },
     "React": { Icon: SiReact, color: "#61DAFB" },
@@ -96,37 +118,65 @@ export default function TechStack() {
   };
 
   return (
-    <section   id="tech" className="py-16 border-zinc-800/50">
-      <div className="max-w-4xl mx-auto px-6">
-        <h2 className="text-2xl font-bold text-white mb-3">
+    <section id="tech" className="py-12">
+      <div className="mb-8">
+        <h2 className="text-2xl font-semibold tracking-tight text-white mb-2">
           Tech Stack
+          <sup className="ml-1 text-zinc-500 text-xs font-mono font-normal">
+            ({techStack.length})
+          </sup>
         </h2>
-        <p className="text-sm text-zinc-500 mb-8">
-          Languages, frameworks & platforms I work with
+        <p className="text-xs text-zinc-500 font-mono">
+          Languages, backend systems, edge infrastructure &amp; AI frameworks
         </p>
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="flex flex-wrap gap-4"
-        >
-          {techStack.map((tech, index) => {
-            const item = techIcons[tech];
-            if (!item) return null;
-
-            return (
-              <TechIcon
-                key={index}
-                Icon={item.Icon}
-                name={tech}
-                color={item.color}
-              />
-            );
-          })}
-        </motion.div>
       </div>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+        className="border-t border-zinc-800/70"
+      >
+        {STACK_CATEGORIES.map((category) => {
+          const activeItems = category.items.filter(
+            (name) => techStack.includes(name) && techIcons[name]
+          );
+          if (activeItems.length === 0) return null;
+
+          return (
+            <div
+              key={category.index}
+              className="flex flex-col sm:flex-row border-b border-zinc-800/70"
+            >
+              {/* Left Category Column */}
+              <div className="sm:w-48 shrink-0 px-4 py-4 flex items-center gap-2.5 bg-zinc-950/40">
+                <span className="text-[11px] font-mono text-zinc-600">
+                  {category.index}
+                </span>
+                <span className="text-xs font-mono font-medium text-zinc-300">
+                  {category.label}
+                </span>
+              </div>
+
+              {/* Right Badges Cell with Dashed Divider */}
+              <div className="flex-1 sm:border-l border-t sm:border-t-0 border-dashed border-zinc-800/80 px-4 py-4 flex flex-wrap gap-2">
+                {activeItems.map((name) => {
+                  const { Icon, color } = techIcons[name];
+                  return (
+                    <TechBadge
+                      key={name}
+                      Icon={Icon}
+                      name={name}
+                      color={color}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </motion.div>
     </section>
   );
 }

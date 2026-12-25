@@ -44,3 +44,41 @@ body {
 .bg-dots {
   background-size: 20px 20px;
 }
+
+/* Chanh Dai-inspired architectural diagonal hatch & full-bleed hairlines */
+.bg-diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.045) 6px,
+    rgba(255, 255, 255, 0.045) 7px
+  );
+}
+
+.screen-line-top,
+.screen-line-bottom {
+  position: relative;
+}
+
+.screen-line-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: rgba(39, 39, 42, 0.8);
+  pointer-events: none;
+}
+
+.screen-line-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: rgba(39, 39, 42, 0.8);
+  pointer-events: none;
+}

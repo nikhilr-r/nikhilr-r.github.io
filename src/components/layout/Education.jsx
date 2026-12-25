@@ -4,7 +4,7 @@ import { GraduationCap, ChevronDown, Award } from "lucide-react";
 
 // Tech Badge Component
 const TechBadge = ({ name }) => (
-  <span className="px-2 py-0.5 text-xs font-mono text-zinc-400 bg-zinc-900/50 border border-zinc-800 rounded hover:border-zinc-700 transition-colors">
+  <span className="px-2 py-0.5 text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors">
     {name}
   </span>
 );
