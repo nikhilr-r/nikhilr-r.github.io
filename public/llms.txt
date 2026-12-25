@@ -1,0 +1,60 @@
+# Nikhil Rajput — Full-Stack & Backend Systems Engineer
+
+> Portfolio: https://nikhilr-r.github.io/
+> Resume (PDF): https://nikhilr-r.github.io/Nikhil_Rajput_Resume.pdf
+> GitHub: https://github.com/nikhilr-r
+> LinkedIn: https://www.linkedin.com/in/nikhil-rajput-nr1906/
+> Email: rajputnikhil1906@gmail.com
+> Location: Pune, India
+
+## Summary
+Nikhil Rajput is a Computer Science & Engineering (Artificial Intelligence) undergraduate at Vishwakarma Institute of Technology (VIT Pune, 2024–2027, CGPA 9.29) and a Full-Stack / Backend Systems Engineer. He specializes in high-throughput backend architectures, ACID-compliant financial & ERP systems, serverless edge deployments, and applied AI (RAG, local LLMs, PyTorch computer vision).
+
+## Work Experience
+- **Software Development Engineer (SDE) Intern — Avis Pixel Pvt. Ltd.** (Feb 2026 – Jun 2026, Pune): Developed and enhanced the enterprise Exam Management System using PHP, MySQL/DBMS, and MVC; designed backend modules, optimized relational schemas/indexes, and improved workflow performance and security.
+- **Freelance Software Engineer — Commercial Systems & Full-Stack Developer** (Jul 2026 – Present, Pune / Remote): Engineered and deployed production commercial systems for D2C e-commerce, wholesale timber ERP, and retail mobile POS clients.
+
+## Flagship Production & Technical Projects
+1. **House of Draave — Luxury D2C Fragrance E-Commerce Platform** (https://houseofdraave.in)
+   - Role: Full-Stack Developer & Frontend Performance Engineer (Commercial Client Project)
+   - Stack: Vanilla JS SPA, Cloudflare Pages, Supabase (PostgreSQL + RLS), 7 Deno/TypeScript Edge Functions, Cashfree Production Payments (HMAC-SHA256 webhooks), Resend API (SPF/DKIM).
+   - Highlights: Server-authoritative paise pricing & "First 15 Patrons" offer validation, idempotent dual-layer payment verification (redirect + webhook), live order tracking, 60 FPS GPU-composited animations, custom bottle-engraving flow.
+
+2. **Industrial ERP, Accounting Engine & WhatsApp Dispatch Pipeline** (Commercial Client Project)
+   - Role: Full-Stack / Backend Systems Engineer
+   - Stack: React 18, TypeScript, Node.js, Express, Socket.IO, Prisma ORM, SQLite (WAL), Nginx, WhatsApp Cloud API.
+   - Highlights: Interactive `prisma.$transaction` ACID blocks with territory exclusivity & floor-price guardrails, canonical server recalculation, immutable StockTransaction + AuditLog, post-commit Socket.IO broadcasts.
+
+3. **Mobile Shop Management System — Billing, Inventory & IMEI Engine** (Commercial Client Project)
+   - Role: Full-Stack Desktop & Systems Engineer
+   - Stack: Electron, React 18, TypeScript, Prisma ORM, SQLite (WAL, 256MB mmap), Thermal Printer API, WhatsApp Gateway.
+   - Highlights: Offline-first desktop POS with Preload `contextBridge` isolation, dual-IMEI serialization, barcode scanning, RBAC, automated WAL checkpoint backups, and promoter sales alerts.
+
+4. **Insight News Aggregator** (https://github.com/nikhilr-r/insight-aggregator)
+   - Stack: React, Node.js, Express, MongoDB, Upstash Redis, JWT, Gemini API.
+   - Highlights: Cache-aside Redis layer reducing API latency by ~90% (from ~500ms to <50ms) and NewsAPI calls by 80%.
+
+5. **Farmiq (Agriq V1) — Digital AgTech Platform** (https://farmiq-nikr.vercel.app | https://github.com/nikhilr-r/Farmiq)
+   - Stack: React, Vite, Node.js, Express, MongoDB, Python, PyTorch, FastAPI.
+   - Highlights: Trilingual (Marathi/Hindi/English) farmer platform with government scheme finder, crop calendar, and AI crop disease diagnosis (28 diseases).
+
+6. **Offline-First Voice Assistant (BankBot / BrainBack.AI)** (https://github.com/nikhilr-r/brainBack_hack)
+   - Stack: Python, Flask, faster-whisper, ChromaDB, sentence-transformers, Ollama LLM, pyttsx3.
+   - Highlights: Zero-cloud offline banking kiosk assistant (STT → RAG → LLM → TTS); 2x Hackathon Winner prototype.
+
+7. **AI Resume Analyzer & ATS Evaluation Engine** (https://github.com/nikhilr-r/ai-resume-analyze)
+   - Stack: React, TypeScript, Tailwind CSS, Puter.js, Zustand.
+
+8. **RSA Encryption System & Cryptosystem Suite** (https://github.com/nikhilr-r/RSA-Cryptography-Tool)
+   - Stack: Java 17, Spring Boot, Java BigInteger (2048/3072/4096-bit RSA), Maven, Tailwind CSS.
+
+## Core Skills
+- **Languages**: TypeScript, Python, Java, C++, C, PHP, SQL, JavaScript
+- **Backend & Databases**: Node.js, Express.js, Deno Edge Functions, PostgreSQL, Prisma ORM, MySQL, MongoDB, SQLite, Redis
+- **Frontend & Desktop**: React, Electron, Tailwind CSS, Vite, HTML5, CSS3
+- **Cloud, Infra & AI**: Supabase, Cloudflare Pages, Nginx, Docker, PyTorch, RAG (ChromaDB), Ollama LLMs, Cashfree Payments, Resend API
+
+## Education & Recognition
+- **B.Tech in Computer Science & Engineering (AI)** — Vishwakarma Institute of Technology (VIT Pune), 2024–2027 (CGPA: 9.29, 2 Scopus-indexed research papers)
+- **Diploma in Computer Engineering** — Government Polytechnic, Dhule, 2021–2024 (91.20% Distinction)
+- **Achievements**: 4x Hackathon Winner, Open Source Contributor (GSSoC 2025), AWS Cloud Technology Consultant (Coursera 2026), Introduction to Cybersecurity (Cisco 2025).
