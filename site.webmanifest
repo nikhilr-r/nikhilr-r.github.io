@@ -1,0 +1,16 @@
+{
+  "name": "Nikhil Rajput — Full-Stack & Backend Systems Engineer",
+  "short_name": "Nikhil Rajput",
+  "description": "Portfolio of Nikhil Rajput — Full-Stack & Backend Systems Engineer specializing in distributed backends, serverless edge systems, and applied AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
